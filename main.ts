@@ -6,7 +6,7 @@
 //
 // Run locally with: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // (outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output).
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -32,8 +32,14 @@ function copyTree(source, target) {
 
 function handIn() {
   // Start from an empty output directory so a stale file can never ride along.
-  rmSync(outputDir, { recursive: true, force: true });
-  mkdirSync(outputDir, { recursive: true });
+  // Never remove the output directory itself: in the grader it is a
+  // bind-mounted volume and removing its mount point fails (EBUSY), which
+  // used to abort the whole hand-in. Empty only its contents, and create the
+  // directory itself only when it does not already exist.
+  if (!existsSync(outputDir)) mkdirSync(outputDir, { recursive: true });
+  for (const child of readdirSync(outputDir)) {
+    rmSync(join(outputDir, child), { recursive: true, force: true });
+  }
 
   copyTree(join(repoRoot, 'game'), join(outputDir, 'game'));
   if (!existsSync(join(outputDir, 'game', 'index.html'))) {
