@@ -24,4 +24,9 @@ Hand it in with `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`,
 which copies `game/` and `screenshots/` to the output directory and writes
 `dossier.json`.
 
-Built for make.fun's "Make the best flight game" bounty.
+Built for make.fun's "Make the best flight game" bounty:
+[the bounty page](https://make.fun/bounty/best-flight-game-20261126-0057).
+
+[![make.fun · best-flight-game-20261126-0057](https://make.fun/badge/best-flight-game-20261126-0057.svg)](https://make.fun/bounty/best-flight-game-20261126-0057?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
+[![rank](https://make.fun/badge/best-flight-game-20261126-0057/Liuqueen/flight-game/rank.svg)](https://make.fun/bounty/best-flight-game-20261126-0057/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
+[![reward](https://make.fun/badge/best-flight-game-20261126-0057/Liuqueen/flight-game/reward.svg)](https://make.fun/bounty/best-flight-game-20261126-0057?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
